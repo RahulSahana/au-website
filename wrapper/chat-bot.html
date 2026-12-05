@@ -13,8 +13,8 @@
     }
 
     :root {
-      --tomato-red: #4B2A63;
-      --tomato-red-dark: #4B2A63;
+      --udaan-purple: #4B2A63;
+      --udaan-purple-dark: #381e4b;
       --bg: #f7f7f8;
       --card: #ffffff;
       --text: #1f1f1f;
@@ -46,55 +46,6 @@
       flex-direction: column;
     }
 
-    .header {
-      background: var(--tomato-red);
-      color: white;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      background: white;
-      color: var(--tomato-red);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .brand-info h1 {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-info p {
-      margin-top: 3px;
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    .status {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      opacity: 0.95;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #8df2a5;
-      border-radius: 50%;
-    }
-
     .messages {
       flex: 1;
       overflow-y: auto;
@@ -103,13 +54,6 @@
       flex-direction: column;
       gap: 8px;
       scroll-behavior: smooth;
-    }
-
-    .welcome {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 4px;
     }
 
     .message-row {
@@ -130,17 +74,6 @@
       align-items: flex-start;
     }
 
-    .assistant-avatar {
-      width: 30px;
-      height: 30px;
-      flex: 0 0 30px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #efe6f7;
-      font-size: 19px;
-    }
-
     .message {
       max-width: 74%;
       padding: 12px 15px;
@@ -158,7 +91,7 @@
     }
 
     .message.assistant {
-      background: var(--tomato-red);
+      background: var(--udaan-purple);
       color: white;
       border-bottom-right-radius: 5px;
     }
@@ -168,7 +101,7 @@
       max-width: 75%;
       padding: 14px 16px;
       border-bottom-right-radius: 5px;
-      background: var(--tomato-red);
+      background: var(--udaan-purple);
       color: white;
       font-size: 13px;
       line-height: 1.45;
@@ -193,7 +126,7 @@
       border: 1px solid #d8c5e8;
       border-radius: 999px;
       background: #fff;
-      color: #4B2A63;
+      color: var(--udaan-purple);
       font: inherit;
       font-size: 12px;
       font-weight: bold;
@@ -211,7 +144,7 @@
     .typing span {
       width: 7px;
       height: 7px;
-      background: rgba(255,255,255,0.85);
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 50%;
       animation: bounce 1.2s infinite ease-in-out;
     }
@@ -251,8 +184,8 @@
 
     .composer input:focus {
       background: white;
-      border-color: var(--tomato-red);
-      box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.08);
+      border-color: var(--udaan-purple);
+      box-shadow: 0 0 0 3px rgba(75, 42, 99, 0.12);
     }
 
     .composer button {
@@ -260,7 +193,7 @@
       min-width: 88px;
       border: none;
       border-radius: 13px;
-      background: var(--tomato-red);
+      background: var(--udaan-purple);
       color: white;
       font-size: 14px;
       font-weight: 600;
@@ -269,7 +202,7 @@
     }
 
     .composer button:hover {
-      background: var(--tomato-red-dark);
+      background: var(--udaan-purple-dark);
       transform: translateY(-1px);
     }
 
@@ -322,10 +255,6 @@
         box-shadow: none;
       }
 
-      .status {
-        display: none;
-      }
-
       .message {
         max-width: 84%;
       }
@@ -336,23 +265,6 @@
 <body>
 
   <div class="chat-app">
-
-    <!--
-    <header class="header">
-      <div class="brand-icon">🍅</div>
-
-      <div class="brand-info">
-        <h1>Tomato Support</h1>
-        <p>Customer Support Assistant</p>
-      </div>
-
-      <div class="status">
-        <span class="status-dot"></span>
-        Online
-      </div>
-    </header>
-    -->
-
     <main class="messages" id="messages">
       <div class="message-row assistant welcome-row">
         <div class="message assistant welcome-message">
@@ -384,14 +296,13 @@
           <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"></path>
         </svg>
       </button>
-      <button id="sendButton">Send</button>
+      <button id="sendButton" type="button">Send</button>
       <span class="visually-hidden" id="voiceStatus" aria-live="polite"></span>
     </footer>
-
   </div>
 
   <script>
-    const API_URL = "https://flower-hartford-fiscal-donations.trycloudflare.com/api-chat/chat"/*"http://localhost:8080/api-chat/chat"*/;
+    const API_URL = "https://flower-hartford-fiscal-donations.trycloudflare.com/api-chat/chat";
 
     const messagesContainer = document.getElementById("messages");
     const messageInput = document.getElementById("messageInput");
@@ -402,6 +313,7 @@
 
     let recognition = null;
     let voiceInputPrefix = "";
+    let isSending = false;
 
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
@@ -470,25 +382,25 @@
       row.className = `message-row ${role}`;
 
       const bubble = document.createElement("div");
-      bubble.className = `message ${role} ${extraClass}`;
+      bubble.className = `message ${role} ${extraClass}`.trim();
       bubble.textContent = text;
 
       row.appendChild(bubble);
       messagesContainer.appendChild(row);
 
       scrollToBottom();
-
       return row;
     }
 
     function showTyping() {
+      if (document.getElementById("typingIndicator")) return;
+
       const row = document.createElement("div");
       row.className = "message-row assistant";
       row.id = "typingIndicator";
 
       const bubble = document.createElement("div");
       bubble.className = "message assistant typing";
-
       bubble.innerHTML = `
         <span></span>
         <span></span>
@@ -503,7 +415,6 @@
 
     function hideTyping() {
       const typing = document.getElementById("typingIndicator");
-
       if (typing) {
         typing.remove();
       }
@@ -513,103 +424,84 @@
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 
-  async function sendMessage(text) {
-
-    const message = (text ?? messageInput.value).trim();
-
-    if (!message) {
+    async function sendMessage(text) {
+      const message = (text ?? messageInput.value).trim();
+      if (!message || isSending) {
         return;
-    }
+      }
 
-    addMessage("user", message);
+      isSending = true;
+      addMessage("user", message);
 
-    messageInput.value = "";
-    messageInput.focus();
+      if (text === undefined) {
+        messageInput.value = "";
+      }
+      messageInput.focus();
+      sendButton.disabled = true;
 
-    sendButton.disabled = true;
+      showTyping();
 
-    showTyping();
+      let assistantRow = null;
+      let assistantBubble = null;
+      let hasStartedStreaming = false;
 
-    let assistantRow = null;
-    let assistantBubble = null;
-    let hasStartedStreaming = false;
-
-    try {
-
+      try {
         const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "text/plain"
-            },
-            body: message
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain"
+          },
+          body: message
         });
 
         if (!response.ok) {
-            throw new Error("Request failed");
+          throw new Error("Request failed");
         }
 
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
 
         while (true) {
+          const { value, done } = await reader.read();
+          if (done) {
+            break;
+          }
 
-            const { value, done } = await reader.read();
+          const chunk = decoder.decode(value, { stream: true });
 
-            if (done) {
-                break;
-            }
+          if (!hasStartedStreaming) {
+            hideTyping();
+            assistantRow = addMessage("assistant", "");
+            assistantBubble = assistantRow.querySelector(".message");
+            hasStartedStreaming = true;
+          }
 
-            const chunk = decoder.decode(value, {
-                stream: true
-            });
-
-            if (!hasStartedStreaming) {
-
-                hideTyping();
-
-                assistantRow = addMessage(
-                    "assistant",
-                    ""
-                );
-
-                assistantBubble =
-                    assistantRow.querySelector(".message");
-
-                hasStartedStreaming = true;
-            }
-
-            assistantBubble.textContent += chunk;
-
-            scrollToBottom();
+          assistantBubble.textContent += chunk;
+          scrollToBottom();
         }
 
         const remainingText = decoder.decode();
-
         if (remainingText && assistantBubble) {
-            assistantBubble.textContent += remainingText;
+          assistantBubble.textContent += remainingText;
         }
-
-    } catch (error) {
-
+      } catch (error) {
         hideTyping();
 
         if (assistantRow) {
-            assistantRow.remove();
+          assistantRow.remove();
         }
 
         addMessage(
-            "assistant",
-            "Sorry, I couldn't connect to UDAAN. Please try again.",
-            "error"
+          "assistant",
+          "Sorry, I couldn't connect to UDAAN. Please try again.",
+          "error"
         );
-
-    } finally {
-
+      } finally {
         hideTyping();
-
         sendButton.disabled = false;
+        isSending = false;
+      }
     }
-  }
 
     sendButton.addEventListener("click", () => sendMessage());
 
@@ -621,6 +513,15 @@
 
     document.querySelectorAll(".quick-reply").forEach((button) => {
       button.addEventListener("click", () => sendMessage(button.dataset.q));
+    });
+
+    window.addEventListener("message", (event) => {
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "UDAAN_ASK" && typeof data.query === "string" && data.query.trim()) {
+        messageInput.value = data.query.trim();
+        sendMessage(data.query.trim());
+      }
     });
   </script>
 
